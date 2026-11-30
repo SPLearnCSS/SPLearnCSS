@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Story Ring · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Instagram's story ring, <span>pure CSS.</span></h1>
+        <p class="lead">A conic-gradient ring, a radial mask for the hole and a repeating-conic mask for one gap per story. Tap a story to mark it seen (grey). Hover or focus one to watch it spin while it "loads".</p>
+        <fieldset>
+            <legend>Stories per person:</legend>
+            <label><input type="radio" name="n" id="n1" checked> 1</label>
+            <label><input type="radio" name="n" id="n2"> 2</label>
+            <label><input type="radio" name="n" id="n3"> 3</label>
+            <label><input type="radio" name="n" id="n5"> 5</label>
+            <label><input type="checkbox" id="cf"> Close friends (green)</label>
+        </fieldset>
+        <div class="tray">
+            <label class="story s0">
+                <input type="checkbox" aria-label="Watch Maya's story">
+                <span class="ring" aria-hidden="true"></span>
+                <span class="face" aria-hidden="true">M</span>
+                <span class="name">Maya</span>
+            </label>
+            <label class="story s1">
+                <input type="checkbox" aria-label="Watch Leo's story">
+                <span class="ring" aria-hidden="true"></span>
+                <span class="face" aria-hidden="true">L</span>
+                <span class="name">Leo</span>
+            </label>
+            <label class="story s2">
+                <input type="checkbox" aria-label="Watch Ava's story">
+                <span class="ring" aria-hidden="true"></span>
+                <span class="face" aria-hidden="true">A</span>
+                <span class="name">Ava</span>
+            </label>
+            <label class="story s3">
+                <input type="checkbox" aria-label="Watch Kai's story">
+                <span class="ring" aria-hidden="true"></span>
+                <span class="face" aria-hidden="true">K</span>
+                <span class="name">Kai</span>
+            </label>
+        </div>
+
+        <h2>The CSS</h2>
+        <pre><code>@property --a { syntax: "&lt;angle&gt;"; inherits: false; initial-value: 0deg; }
+
+.ring {
+  background: conic-gradient(from var(--a), #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+  mask:
+    radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)),  /* the hole */
+    repeating-conic-gradient(#000 0 calc(360deg / var(--n) - 6deg), transparent 0 calc(360deg / var(--n)));  /* the gaps */
+  mask-composite: intersect;
+}
+.story:has(:checked) .ring { filter: grayscale(1) brightness(.55); }   /* seen */
+.story:hover .ring { animation: spin 1s linear infinite; }             /* loading */
+@keyframes spin { to { --a: 360deg; } }</code></pre>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, no JavaScript</p>
+    </main>
+</body>
+</html>
