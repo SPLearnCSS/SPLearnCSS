@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Borders, Ranked · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Gradient borders, <span>ranked.</span></h1>
+        <p class="lead">5 ways to put a gradient border on a card, S to D. Change the corner radius: border-image keeps square corners, the others follow.</p>
+        <fieldset>
+            <legend>Corner radius:</legend>
+            <label><input type="radio" name="r" id="r0"> 0</label>
+            <label><input type="radio" name="r" id="r14"> 14px</label>
+            <label><input type="radio" name="r" id="r28" checked> 28px</label>
+            <label><input type="radio" name="r" id="r60"> 60px</label>
+        </fieldset>
+        <section class="tier tier-s">
+            <h2><b>S</b> two backgrounds</h2>
+            <p>Round, crisp, no extra div</p>
+            <div class="stage"><div class="card t-s">Card</div></div>
+            <pre><code>.card {
+  border: 6px solid transparent;
+  background:
+    linear-gradient(#151a30 0 0) padding-box,
+    linear-gradient(135deg, #ff3d9a, #ffb13d, #3b8cff) border-box;
+}</code></pre>
+        </section>
+        <section class="tier tier-a">
+            <h2><b>A</b> wrapper div</h2>
+            <p>Works, but an extra div every time</p>
+            <div class="stage"><div class="wrap t-a"><div class="card">Card</div></div></div>
+            <pre><code>.wrap { padding: 6px; border-radius: var(--r);
+  background: linear-gradient(…); }
+.wrap &gt; .card { border-radius: calc(var(--r) - 6px); }</code></pre>
+        </section>
+        <section class="tier tier-b">
+            <h2><b>B</b> border-image</h2>
+            <p>Kills your round corners</p>
+            <div class="stage"><div class="card t-b">Card</div></div>
+            <pre><code>.card {
+  border: 6px solid;
+  border-image: linear-gradient(…) 1;
+  border-radius: 28px; /* ignored! */
+}</code></pre>
+        </section>
+        <section class="tier tier-c">
+            <h2><b>C</b> two box-shadows</h2>
+            <p>Two stripes, no blend</p>
+            <div class="stage"><div class="card t-c">Card</div></div>
+            <pre><code>.card {
+  box-shadow: 0 0 0 3px #ff3d9a, 0 0 0 6px #3b8cff;
+}</code></pre>
+        </section>
+        <section class="tier tier-d">
+            <h2><b>D</b> solid border</h2>
+            <p>Not even a gradient</p>
+            <div class="stage"><div class="card t-d">Card</div></div>
+            <pre><code>.card { border: 6px solid #8b5cf6; }</code></pre>
+        </section>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, no JavaScript</p>
+    </main>
+</body>
+</html>
