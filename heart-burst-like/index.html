@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Burst Like Button · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Tap it. <span>It bursts.</span></h1>
+        <p class="lead">The like-button burst from social apps: a hidden checkbox, a heart that pops, a ring whose border shrinks to 0 as it grows, and 8 dots rotated by <code>--i × 45deg</code>. Click the heart (or Tab to it and press Space).</p>
+        <div class="post">
+            <div class="photo" role="img" aria-label="Sunset photo"></div>
+            <div class="row">
+                <label class="like">
+                    <input type="checkbox" aria-label="Like">
+                    <span class="ring" aria-hidden="true"></span>
+                    <span class="dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.9 1.1 5.4 3 1.5-1.9 3.3-3 5.4-3 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
+                </label>
+                <span class="count"></span>
+            </div>
+        </div>
+
+        <h2>The CSS</h2>
+        <pre><code>.like input:checked ~ svg { fill: #ff3d6e; stroke: #ff3d6e; animation: pop .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { 0% { scale: 0 } 60% { scale: 1.25 } 100% { scale: 1 } }
+
+.like input:checked ~ .ring { animation: ring .5s ease-out; }
+@keyframes ring { from { scale: .15; border-width: 30px; } to { scale: 1; border-width: 0; opacity: 0; } }
+
+.dots i { transform: rotate(calc(var(--i) * 45deg)) translateY(var(--r)); }
+.like input:checked ~ .dots i { animation: fly .65s ease-out; }
+@keyframes fly { from { --r: -30px; scale: 1; } to { --r: -90px; scale: 0; } }</code></pre>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, no JavaScript</p>
+    </main>
+</body>
+</html>

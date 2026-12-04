@@ -1,0 +1,49 @@
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#070923;color:#f4f6ff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 16px}
+main{width:min(720px,100%);margin:0 auto}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.05;margin-bottom:12px}
+h1 span{color:#ff3d9a}
+.lead{color:#b9bfd9;margin-bottom:20px}
+h2{margin:28px 0 10px;font-size:20px}
+pre{background:#0d1030;border:1px solid #262b55;border-radius:14px;padding:16px;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,monospace;color:#d8ddff}
+fieldset{border:1px solid #262b55;border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:18px}
+legend{padding:0 6px;color:#b9bfd9}
+label{cursor:pointer}
+:focus-visible{outline:3px solid #ffb13d;outline-offset:3px}
+.foot{margin-top:28px;color:#8a90b5;font-size:14px}
+
+/* --r is registered so the dots' distance can be animated */
+@property --r { syntax: "<length>"; inherits: false; initial-value: -30px; }
+
+.post { width: min(420px, 100%); border-radius: 22px; overflow: hidden; background: #11142a; border: 1px solid #262b4a; }
+.photo { aspect-ratio: 16 / 10; background: radial-gradient(circle at 70% 30%, #ffe6a8 0 9%, transparent 9.5%), radial-gradient(120% 70% at 30% 120%, #2b1a55 0 45%, transparent 46%), linear-gradient(170deg, #ff7a59, #ff3d9a 60%, #7a3dff); }
+.row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+
+.like { position: relative; width: 56px; height: 56px; display: grid; place-items: center; }
+.like input { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.like svg { width: 40px; height: 40px; fill: none; stroke: #8a90a6; stroke-width: 1.8; overflow: visible; }
+.like:has(:focus-visible) { outline: 3px solid #ffb13d; outline-offset: 2px; border-radius: 12px; }
+
+/* 1. fill + pop */
+.like input:checked ~ svg { fill: #ff3d6e; stroke: #ff3d6e; animation: pop .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { 0% { scale: 0; } 60% { scale: 1.25; } 100% { scale: 1; } }
+
+/* 2. the ring: grows while its border shrinks to 0 */
+.ring { position: absolute; inset: -30px; border-radius: 50%; border: 0 solid #ff3d6e; border-color: #ff5a7e #ffb13d #ff3d9a #ff8a3d; opacity: 0; pointer-events: none; }
+.like input:checked ~ .ring { animation: ring .5s ease-out; }
+@keyframes ring { from { scale: .15; border-width: 30px; opacity: 1; } to { scale: 1; border-width: 0; opacity: 0; } }
+
+/* 3. eight dots, each one 45deg further round */
+.dots { position: absolute; inset: 50% auto auto 50%; pointer-events: none; }
+.dots i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; scale: 0;
+          transform: rotate(calc(var(--i) * 45deg)) translateY(var(--r)); background: #ff3d6e; }
+.dots i:nth-child(even) { background: #ffb13d; }
+.dots i:nth-child(3n) { background: #3b8cff; }
+.like input:checked ~ .dots i { animation: fly .65s ease-out .08s; }
+@keyframes fly { from { --r: -30px; scale: 1; } to { --r: -90px; scale: 0; } }
+
+/* the count goes up by one when liked */
+.count::after { content: "1,203 likes"; font-weight: 700; }
+.row:has(:checked) .count::after { content: "1,204 likes"; }
+
+@media (prefers-reduced-motion: reduce) { .like svg, .ring, .dots i { animation: none !important; } }
