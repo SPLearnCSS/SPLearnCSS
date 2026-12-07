@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Card Stack · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Wallet stack? <span>Pure CSS.</span></h1>
+        <p class="lead">A wallet-style card stack: every card sits in the same grid cell and is pushed down by <code>--i × --gap</code>. Hover (or Tab into) the wallet and the gap grows; hover one card and <code>:has()</code> dims the others while a shine stripe slides across it.</p>
+        <div class="wallet">
+            <button class="card c0" style="--i:0" aria-label="Orbit card"><span class="nm">Orbit</span><span class="chip"></span><span class="net"></span></button>
+            <button class="card c1" style="--i:1" aria-label="Lumen card"><span class="nm">Lumen</span><span class="chip"></span><span class="net"></span></button>
+            <button class="card c2" style="--i:2" aria-label="Pulse card"><span class="nm">Pulse</span><span class="chip"></span><span class="net"></span></button>
+            <button class="card c3" style="--i:3" aria-label="Nova card"><span class="nm">Nova</span><span class="chip"></span><span class="net"></span></button>
+        </div>
+
+        <h2>The CSS</h2>
+        <pre><code>.wallet { display: grid; --gap: 56px; padding-bottom: calc(3 * var(--gap));
+  transition: --gap .5s cubic-bezier(.3, 1.3, .5, 1); }
+.wallet:hover, .wallet:focus-within { --gap: 110px; }
+
+.card { grid-area: 1 / 1; translate: 0 calc(var(--i) * var(--gap)); }
+
+.wallet:has(.card:hover, .card:focus-visible) .card:not(:hover, :focus-visible) {
+  filter: brightness(.45); scale: .97; }
+.card:hover, .card:focus-visible { transform: translateY(-14px) scale(1.04); }
+
+.card::after { /* the shine */
+  background: linear-gradient(115deg, transparent 38%, #fff8 50%, transparent 62%);
+  translate: -120%; transition: translate .8s; }
+.card:hover::after { translate: 120%; }</code></pre>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, no JavaScript</p>
+    </main>
+</body>
+</html>
