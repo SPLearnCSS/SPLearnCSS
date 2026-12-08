@@ -1,0 +1,67 @@
+/* Responsive sidebar menu with popover + @starting-style. No JavaScript.
+   From the SPLearnCSS video "Responsive Sidebar Menu in HTML & CSS (No JavaScript)". */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f5f7fb; color: #141826; }
+
+.top {
+  position: sticky; top: 0;
+  display: flex; align-items: center; gap: 20px;
+  padding: 16px 20px; background: #fff; border-bottom: 1px solid #e3e7f0;
+}
+.menu-btn {
+  font: 700 16px system-ui, sans-serif; padding: 10px 16px;
+  border: 0; border-radius: 10px; background: #141826; color: #fff; cursor: pointer;
+}
+
+/* 1. pin the popover to the left edge */
+#sidebar {
+  margin: 0;
+  inset: 0 auto 0 0;
+  width: 280px;
+  height: 100dvh;
+  border: 0;
+  padding: 24px;
+  background: #151a2e;
+  color: #eceff6;
+}
+#sidebar::backdrop {
+  background: rgb(0 0 0 / .5);
+}
+#sidebar h4 { margin: 0 0 16px; color: #22d3ee; }
+#sidebar a { display: block; padding: 10px 0; color: inherit; text-decoration: none; }
+
+/* 2. slide out */
+#sidebar {
+  translate: -100% 0;
+  transition: translate .3s,
+    display .3s allow-discrete,
+    overlay .3s allow-discrete;
+}
+#sidebar:popover-open {
+  translate: 0 0;
+}
+
+/* 3. slide in */
+@starting-style {
+  #sidebar:popover-open {
+    translate: -100% 0;
+  }
+}
+
+/* 4. no scrolling behind the open menu */
+body:has(#sidebar:popover-open) {
+  overflow: hidden;
+}
+
+/* 5. always open on desktop */
+@media (min-width: 900px) {
+  .menu-btn { display: none; }
+  #sidebar {
+    display: block;
+    translate: 0 0;
+  }
+  main { margin-left: 280px; }
+}
+
+main { padding: 24px; }
+.card { height: 120px; margin-bottom: 16px; border-radius: 14px; background: #fff; border: 1px solid #e3e7f0; }

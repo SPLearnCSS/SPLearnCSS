@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive sidebar menu: popover, no JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button popovertarget="sidebar" class="menu-btn">☰ Menu</button>
+    <b class="title">Pixel Docs</b>
+  </header>
+
+  <nav id="sidebar" popover>
+    <h4>PIXEL DOCS</h4>
+    <a href="#">Home</a>
+    <a href="#">Guides</a>
+    <a href="#">Components</a>
+    <a href="#">API</a>
+    <a href="#">Settings</a>
+  </nav>
+
+  <main>
+    <h1>Getting started</h1>
+    <p>Open the menu, then press Esc or click outside: it closes. No JavaScript on this page.</p>
+    <p>Make the window wider than 900px and the sidebar stays open.</p>
+    <div class="card"></div><div class="card"></div><div class="card"></div>
+    <div class="card"></div><div class="card"></div><div class="card"></div>
+  </main>
+</body>
+</html>
