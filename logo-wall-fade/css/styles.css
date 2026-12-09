@@ -1,0 +1,44 @@
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#070923;color:#f4f6ff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 16px}
+main{width:min(720px,100%);margin:0 auto}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.05;margin-bottom:12px}
+h1 span{color:var(--accent,#ff3d9a)}
+.lead{color:#b9bfd9;margin-bottom:20px}
+h2{margin:28px 0 10px;font-size:20px}
+pre{background:#0d1030;border:1px solid #262b55;border-radius:14px;padding:16px;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,monospace;color:#d8ddff}
+fieldset{border:1px solid #262b55;border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:18px}
+legend{padding:0 6px;color:#b9bfd9}
+label{cursor:pointer}
+:focus-visible{outline:3px solid #ffb13d;outline-offset:3px}
+.foot{margin-top:28px;color:#8a90b5;font-size:14px}
+
+:root { --accent: #8b5cf6; }
+.wall { overflow: hidden; display: grid; gap: 14px; padding: 18px 0; border-radius: 22px; background: #1e2446; border: 2px solid rgba(255,255,255,.2);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 20% 80%, transparent);
+          mask: linear-gradient(90deg, transparent, #000 20% 80%, transparent); }
+body:has(#fade:not(:checked)) .wall { -webkit-mask: none; mask: none; }
+
+.track { display: flex; width: max-content; animation: scroll 20s linear infinite; }
+.rev .track { animation-direction: reverse; }
+.slow .track { animation-duration: 28s; }
+.row:hover .track { animation-play-state: paused; }
+@keyframes scroll { to { translate: -50%; } }
+.set { display: flex; gap: 14px; padding-right: 14px; }
+
+.t { flex: none; position: relative; width: 72px; height: 72px; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.t::before, .t::after { content: ""; position: absolute; background: #fff; }
+.m0::before { inset: 20px; border-radius: 50%; }
+.m1::before { inset: 18px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 7px #fff; }
+.m2::before { inset: 23px; rotate: 45deg; border-radius: 4px; }
+.m3::before { left: 20px; top: 19px; width: 10px; height: 34px; border-radius: 5px; } .m3::after { left: 38px; top: 28px; width: 10px; height: 25px; border-radius: 5px; }
+.m4::before { inset: 18px; clip-path: polygon(50% 6%, 96% 92%, 4% 92%); }
+.m5::before { left: 18px; right: 18px; top: 20px; height: 36px; border-radius: 36px 36px 0 0; }
+.m6::before { left: 31px; top: 16px; width: 10px; height: 40px; border-radius: 5px; } .m6::after { left: 16px; top: 31px; width: 40px; height: 10px; border-radius: 5px; }
+.m7::before { inset: 16px; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.g0 { background: linear-gradient(135deg, #6366f1, #a855f7); } .g1 { background: linear-gradient(135deg, #f97316, #f43f5e); }
+.g2 { background: linear-gradient(135deg, #06b6d4, #3b82f6); } .g3 { background: linear-gradient(135deg, #22c55e, #14b8a6); }
+.g4 { background: linear-gradient(135deg, #eab308, #f97316); } .g5 { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+.g6 { background: linear-gradient(135deg, #1f2937, #4b5563); } .g7 { background: linear-gradient(135deg, #0ea5e9, #22d3ee); }
+
+/* reduced motion: no sliding, the row scrolls by hand instead */
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } .row { overflow-x: auto; } }

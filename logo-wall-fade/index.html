@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Wall with Soft Edges · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Logo wall. <span>Soft edges.</span></h1>
+        <p class="lead">The infinite logo wall from every landing page. Each row is two copies of the logos sliding by <code>-50%</code>, so the loop has no seam, and ONE <code>mask</code> declaration fades both ends. Untick the box to see the hard edges. Hover a row to pause it.</p>
+        <fieldset>
+            <legend>Compare</legend>
+            <label><input type="checkbox" id="fade" checked> Soft edges (the mask)</label>
+        </fieldset>
+        <div class="wall" role="img" aria-label="Scrolling wall of partner logos">
+            <div class="row "><div class="track"><div class="set"><i class="t g0 m0"></i><i class="t g1 m1"></i><i class="t g2 m2"></i><i class="t g3 m3"></i><i class="t g4 m4"></i><i class="t g5 m5"></i><i class="t g6 m6"></i><i class="t g7 m7"></i></div><div class="set" aria-hidden="true"><i class="t g0 m0"></i><i class="t g1 m1"></i><i class="t g2 m2"></i><i class="t g3 m3"></i><i class="t g4 m4"></i><i class="t g5 m5"></i><i class="t g6 m6"></i><i class="t g7 m7"></i></div></div></div>
+            <div class="row rev"><div class="track"><div class="set"><i class="t g6 m3"></i><i class="t g1 m6"></i><i class="t g4 m1"></i><i class="t g2 m7"></i><i class="t g5 m2"></i><i class="t g3 m0"></i><i class="t g0 m5"></i><i class="t g7 m4"></i></div><div class="set" aria-hidden="true"><i class="t g6 m3"></i><i class="t g1 m6"></i><i class="t g4 m1"></i><i class="t g2 m7"></i><i class="t g5 m2"></i><i class="t g3 m0"></i><i class="t g0 m5"></i><i class="t g7 m4"></i></div></div></div>
+            <div class="row slow"><div class="track"><div class="set"><i class="t g2 m5"></i><i class="t g7 m2"></i><i class="t g4 m7"></i><i class="t g5 m0"></i><i class="t g3 m6"></i><i class="t g0 m3"></i><i class="t g1 m4"></i><i class="t g6 m1"></i></div><div class="set" aria-hidden="true"><i class="t g2 m5"></i><i class="t g7 m2"></i><i class="t g4 m7"></i><i class="t g5 m0"></i><i class="t g3 m6"></i><i class="t g0 m3"></i><i class="t g1 m4"></i><i class="t g6 m1"></i></div></div></div>
+        </div>
+
+        <h2>The CSS</h2>
+        <pre><code>.wall { overflow: hidden;
+  mask: linear-gradient(90deg, transparent, #000 20% 80%, transparent); }
+
+.track { display: flex; width: max-content;
+  animation: scroll 20s linear infinite; }      /* two copies inside */
+@keyframes scroll { to { translate: -50%; } }
+
+.row:hover .track { animation-play-state: paused; }</code></pre>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, no JavaScript</p>
+    </main>
+</body>
+</html>
