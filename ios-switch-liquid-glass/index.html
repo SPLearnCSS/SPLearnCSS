@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Switch with a Glass Knob · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body ontouchstart=""><!-- empty handler: iPhone Safari and in-app browsers only apply :active when one exists -->
+    <main>
+        <h1>This switch <span>stretches.</span></h1>
+        <p class="lead">An iOS-style switch made from a real checkbox: <code>:checked</code> turns the track green, the knob slides with a springy <code>cubic-bezier</code>, holding it down stretches the knob, and while pressed it turns into a clear glass lens with <code>backdrop-filter</code>. Press and hold to see it.</p>
+        <div class="hero"><label class="switch big"><input type="checkbox" role="switch" aria-label="Big demo switch"><span class="track"></span><span class="knob"></span></label></div>
+        <div class="settings">
+            <div class="row"><span>Wi-Fi</span><label class="switch"><input type="checkbox" role="switch" checked aria-label="Wi-Fi"><span class="track"></span><span class="knob"></span></label></div>
+            <div class="row"><span>Bluetooth</span><label class="switch"><input type="checkbox" role="switch" checked aria-label="Bluetooth"><span class="track"></span><span class="knob"></span></label></div>
+            <div class="row"><span>Airplane Mode</span><label class="switch"><input type="checkbox" role="switch" aria-label="Airplane Mode"><span class="track"></span><span class="knob"></span></label></div>
+            <div class="row"><span>Dark Mode</span><label class="switch"><input type="checkbox" role="switch" aria-label="Dark Mode"><span class="track"></span><span class="knob"></span></label></div>
+        </div>
+
+        <h2>The CSS</h2>
+        <pre><code>.track { background-color: #3a3a40; transition: background-color .3s; }
+input:checked ~ .track { background-color: #34c759; }
+
+.knob { left: .12em; width: 1.76em;
+  transition: left .4s cubic-bezier(.3, 1.6, .5, 1), width .2s, background .2s; }
+input:checked ~ .knob { left: calc(100% - 1.76em - .12em); }
+
+.switch:active .knob { width: 2.4em; }                       /* stretch */
+input:checked:active ~ .knob { left: calc(100% - 2.4em - .12em); }
+
+.switch:active .knob {                                       /* glass */
+  background: rgb(255 255 255 / .1);
+  backdrop-filter: blur(3px) saturate(1.8); scale: 1.2;
+  box-shadow: inset 0 0 0 .05em #fffd,                       /* rim */
+              inset 0 .06em .1em #fff9, inset 0 -.08em .16em #fff7; }
+.switch:active .knob::after { opacity: .85; }                /* shine spot */
+
+/* iPhone: &lt;body ontouchstart=""&gt; or :active never fires */</code></pre>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, a real checkbox, no JavaScript</p>
+    </main>
+</body>
+</html>
