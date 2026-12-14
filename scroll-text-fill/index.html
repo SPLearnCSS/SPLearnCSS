@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Text That Fills · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Text that fills <span>as you scroll.</span></h1>
+        <p class="lead">The product-page effect: each headline line is grey, and a white gradient slides in as the line scrolls into view. <code>background-clip: text</code> paints a gradient inside the letters, and <code>animation-timeline: view()</code> ties the slide to your scroll. Scroll the box below. Tick the box to switch to colour stops.</p>
+        <fieldset>
+            <legend>Style</legend>
+            <label><input type="checkbox" id="colour"> Colour gradient instead of white</label>
+        </fieldset>
+        <div class="scroller" tabindex="0" aria-label="Scrollable headline demo">
+            <div class="spacer">Scroll ↓</div>
+            <p class="line">Brighter.</p><p class="line">Lighter.</p><p class="line">Faster.</p><p class="line">All day.</p><p class="line">Yours.</p><p class="line">Brighter.</p><p class="line">Lighter.</p>
+            <div class="spacer"></div>
+        </div>
+        <h2>The CSS</h2>
+        <pre><code>.line {
+  color: transparent;
+  background: linear-gradient(90deg, #fff 45%, #555 55%)
+              100% 0 / 220% 100% no-repeat;
+  -webkit-background-clip: text;
+          background-clip: text;
+  animation: fill linear both;
+  animation-timeline: view();
+  animation-range: entry 100% cover 45%;
+}
+@keyframes fill { to { background-position-x: 0%; } }</code></pre>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, no JavaScript</p>
+    </main>
+</body>
+</html>
