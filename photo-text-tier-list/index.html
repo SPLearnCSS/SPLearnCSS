@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text on Photos, Ranked · SPLearnCSS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Text on photos, <span>ranked.</span></h1>
+        <p class="lead">Five ways to put white text on a bright photo, from S tier to D tier. Every preview uses the real CSS from its card. Switch the photo to see which ones still hold up.</p>
+        <fieldset>
+            <legend>Photo</legend>
+            <label><input type="radio" name="ph" id="sky" checked> Bright sky</label>
+            <label><input type="radio" name="ph" id="night"> Dark city</label>
+        </fieldset>
+        <article class="tier t-s">
+            <div class="badge">S</div>
+            <div class="hero s"><h3><span>SUNSET</span></h3></div>
+            <div class="info"><h3>Gradient scrim</h3><p>Bright photo, clear text</p><pre><code>.hero {
+  background:
+    linear-gradient(#0000 40%, #000d),
+    url(sky.jpg);
+}</code></pre></div>
+        </article>
+        <article class="tier t-a">
+            <div class="badge">A</div>
+            <div class="hero a"><h3><span>SUNSET</span></h3></div>
+            <div class="info"><h3>Dark overlay</h3><p>Readable. Photo goes dull.</p><pre><code>.hero {
+  background:
+    linear-gradient(#0008, #0008),
+    url(sky.jpg);
+}</code></pre></div>
+        </article>
+        <article class="tier t-b">
+            <div class="badge">B</div>
+            <div class="hero b"><h3><span>SUNSET</span></h3></div>
+            <div class="info"><h3>Dark box behind</h3><p>Readable. Looks boxy.</p><pre><code>.hero h1 {
+  background: #000a;
+  padding: 0 .3em;
+}</code></pre></div>
+        </article>
+        <article class="tier t-c">
+            <div class="badge">C</div>
+            <div class="hero c"><h3><span>SUNSET</span></h3></div>
+            <div class="info"><h3>Small text-shadow</h3><p>Still fights the sky</p><pre><code>.hero h1 {
+  text-shadow: 0 1px 3px #0008;
+}</code></pre></div>
+        </article>
+        <article class="tier t-d">
+            <div class="badge">D</div>
+            <div class="hero d"><h3><span>SUNSET</span></h3></div>
+            <div class="info"><h3>Plain white text</h3><p>Can't read it</p><pre><code>.hero h1 {
+  color: #fff;
+}</code></pre></div>
+        </article>
+        <h2>The CSS</h2>
+        <pre><code>.hero {
+  background:
+    linear-gradient(#0000 40%, #000d),
+    url(sky.jpg);
+}</code></pre>
+        <p class="foot">Made by <a href="https://github.com/SPLearnCSS/SPLearnCSS" style="color:#ffb13d">@SPLearnCSS</a> · pure CSS, no JavaScript</p>
+    </main>
+</body>
+</html>
