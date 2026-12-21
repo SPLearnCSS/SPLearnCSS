@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 tooltip bugs, fixed · CSS anchor positioning · SPLearnCSS</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 24px; padding: 32px 16px;
+    background: #0b0d16; color: #fff; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0; font-size: 22px; }
+  p { margin: 0; color: #9aa3c4; max-width: 560px; text-align: center; }
+
+  /* the scroll box: try scrolling it so the button sits at the top edge, then out of view */
+  .wrap { position: relative; }  /* the tooltip's box: the edges it checks */
+  .list { width: min(520px, 92vw); height: 300px; overflow: auto; border-radius: 20px;
+    background: #161c30; box-shadow: inset 0 0 0 2px #2c3556; }
+  .row { height: 90px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid #252d4a; color: #c3cbe6; }
+  .spacer { height: 120px; }
+
+  .share { padding: 14px 28px; border: 0; border-radius: 16px; font: 700 18px system-ui;
+    color: #241300; background: linear-gradient(#ffd166, #ff9f1c); }
+  .tip { margin: 8px 0; padding: 8px 16px; border-radius: 12px; font-weight: 700; white-space: nowrap; }
+  .tg { width: 48px; height: 28px; border-radius: 14px; background: #34c759; position: relative; }
+  .tg::after { content: ""; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+
+  /* ---------- the tooltip's 3 problems (TALKING ELEMENTS 01) ---------- */
+  /* Bug 1: "I lost my button": stuck at magic numbers (top: 112px; left: 120px),
+            so it stays put when the button moves -> anchor it to the button */
+  .share { anchor-name: --share; }
+  .tip {
+    position: absolute;
+    position-anchor: --share;
+    position-area: top;                       /* Bug 1: follows the button, above + centred */
+    position-try-fallbacks: flip-block;       /* Bug 2: cut off at the top? it flips below  */
+    position-visibility: anchors-visible;     /* bonus: button scrolls away? it hides        */
+  }
+  /* Bug 3: "I just blink in. So boring.": it just blinked in, flat white -> frosted glass + a spring out of the button */
+  .tip {
+    display: none;
+    background: #fff3; color: #fff; text-shadow: 0 1px 6px #0006;
+    backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow: inset 0 0 0 1px #fff9, 0 12px 30px #0007;
+    transform-origin: 50% 130%;             /* grows from the button below it */
+    transition: scale .5s cubic-bezier(.3, 1.6, .4, 1), display .5s allow-discrete;
+  }
+  .wrap:has(.share:is(:hover, :focus)) .tip { display: block; }
+  @starting-style { .wrap:has(.share:is(:hover, :focus)) .tip { scale: .2; } }
+  @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+
+  .note { font-size: 13px; color: #6a7292; }
+</style>
+</head>
+<body>
+  <h1>3 tooltip bugs, fixed</h1>
+  <p>Hover or focus Share: a glass tooltip springs out of the button. Scroll the list: it follows, flips below at the top edge and hides when the button leaves.</p>
+  <div class="wrap">
+  <div class="list">
+    <div class="spacer"></div>
+    <div class="row">Notifications <span class="tg"></span></div>
+    <div class="row">Share profile <button class="share">Share</button></div>
+    <div class="row">Dark mode <span class="tg"></span></div>
+    <div class="row">Language</div>
+    <div class="row">Privacy</div>
+    <div class="row">Help</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="tip">Copy link</div>
+  </div>
+  <p class="note">CSS anchor positioning: Chrome/Edge 125+, Safari 26 (@starting-style: all three). No JavaScript in this demo.</p>
+</body>
+</html>
