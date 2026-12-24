@@ -1,0 +1,48 @@
+/* 3 dropdown bugs, fixed with CSS (TALKING ELEMENTS 02, @SPLearnCSS)
+   Bug 1 "this white menu isn't mine": the open list is drawn by the OS -> appearance: base-select
+   Bug 2 "my arrow still points down": open, but it still points down -> select:open::picker-icon { rotate: 180deg }
+   Bug 3 "my list just pops up": no motion -> glass + @starting-style + a spring
+   Browsers without customizable select (older Safari/Firefox) keep the normal native select: nothing breaks. */
+* { box-sizing: border-box; }
+:root { --spring: cubic-bezier(.3, 1.6, .5, 1); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+  background: radial-gradient(circle at 50% 30%, #3a4fa8, #161c30 70%); color: #fff; font: 16px/1.5 system-ui, sans-serif; }
+.card { width: min(440px, 100%); padding: 28px; border-radius: 28px; background: rgb(14 17 32 / .8);
+  box-shadow: inset 0 0 0 1px #fff2, 0 30px 70px #0008; }
+h1 { margin: 0 0 4px; font-size: 26px; } h2 { margin: 28px 0 8px; font-size: 16px; color: #9aa3c4; }
+.hint, .support { color: #9aa3c4; font-size: 14px; margin: 0 0 18px; }
+label { display: block; margin-bottom: 8px; color: #9aa3c4; font-weight: 600; }
+.art { height: 150px; margin-top: 16px; border-radius: 18px;
+  background: radial-gradient(circle at 22% 40%, #ff5aa8 0 18%, #0000 19%), radial-gradient(circle at 68% 62%, #ffb13d 0 22%, #0000 23%),
+    radial-gradient(circle at 52% 22%, #7b5cff 0 15%, #0000 16%), linear-gradient(135deg, #2c3264, #191c36); }
+.row { display: flex; justify-content: space-between; margin: 12px 0 0; color: #c3cbe6; }
+
+/* the closed select: you could always style this part */
+.country, .plain { width: 100%; padding: 14px 18px; border: 0; border-radius: 16px; background: #1b1f33; color: #fff;
+  font: 600 18px system-ui, sans-serif; box-shadow: inset 0 0 0 1px #fff3; }
+.country:focus-visible, .plain:focus-visible { outline: 3px solid #3b8cff; outline-offset: 3px; }
+
+@supports (appearance: base-select) {
+  /* Bug 1: the list is now ours, not the OS's */
+  .country, .country::picker(select) { appearance: base-select; }
+  .country::picker(select) {
+    margin-top: 8px; padding: 6px; border: 1px solid #fff2; border-radius: 18px; color: #fff;
+    background: rgb(27 31 51 / .55);
+    /* Bug 3: glass + a spring out of the button */
+    backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow: 0 24px 60px #0009;
+    transform-origin: top;
+    transition: scale .5s var(--spring), opacity .2s, display .5s allow-discrete, overlay .5s allow-discrete;
+  }
+  .country:not(:open)::picker(select) { scale: 1 0; opacity: 0; }
+  @starting-style { .country:open::picker(select) { scale: 1 0; opacity: 0; } }
+  .country option { padding: 12px 14px; border-radius: 12px; }
+  .country option:is(:hover, :focus-visible) { background: rgb(59 140 255 / .3); }
+  .country option::checkmark { color: #7ef0b0; }
+  /* Bug 2: the arrow flips when the list is open */
+  .country::picker-icon { transition: rotate .3s; }
+  .country:open::picker-icon { rotate: 180deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .country::picker(select), .country::picker-icon { transition: none; }
+}

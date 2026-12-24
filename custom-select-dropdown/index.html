@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 dropdown bugs, fixed · customizable select · SPLearnCSS</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Checkout</h1>
+    <p class="hint">I'm a dropdown, and now my menu is mine (TALKING ELEMENTS 02). Open me: real <code>&lt;select&gt;</code>, styled with CSS only.</p>
+
+    <label for="country">Ship to</label>
+    <select id="country" class="country" name="country">
+      <option value="us">🇺🇸 United States</option>
+      <option value="gb">🇬🇧 United Kingdom</option>
+      <option value="jp" selected>🇯🇵 Japan</option>
+      <option value="de">🇩🇪 Germany</option>
+      <option value="in">🇮🇳 India</option>
+    </select>
+
+    <div class="art" aria-hidden="true"></div>
+    <p class="row"><span>Aurora hoodie</span><b>$129</b></p>
+
+    <h2>Before (the system's menu)</h2>
+    <label for="plain">Ship to (native list)</label>
+    <select id="plain" class="plain">
+      <option>🇺🇸 United States</option><option>🇬🇧 United Kingdom</option><option selected>🇯🇵 Japan</option>
+      <option>🇩🇪 Germany</option><option>🇮🇳 India</option>
+    </select>
+    <p class="support">Customizable select: Chrome/Edge 135+, Safari 27+; other browsers show the normal native list.</p>
+  </main>
+</body>
+</html>
