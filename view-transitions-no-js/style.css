@@ -1,0 +1,55 @@
+/* View Transitions with zero JavaScript (cross-document). @SPLearnCSS
+   Open it through a local server (e.g. `python3 -m http.server`), then click a card.
+   Works in Chrome/Edge 126+ and Safari 18.2+; other browsers just load the page. */
+
+/* 1. opt in: on every page that should animate */
+@view-transition {
+  navigation: auto;
+}
+
+body { margin: 0; min-height: 100vh; background: #0e1119; color: #eceff6; font-family: Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.grid { max-width: 760px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+.grid h2 { grid-column: 1 / -1; margin: 0; font-size: 2rem; }
+.card .name { margin: 12px 0 4px; font-size: 1.3rem; }
+.price { margin: 0; color: #22d3ee; font-weight: 700; }
+.img { aspect-ratio: 4 / 3; border-radius: 16px; }
+.detail { max-width: 680px; margin: 0 auto; padding: 40px 24px; }
+.detail .img { aspect-ratio: 2 / 1; border-radius: 22px; }
+.detail .name { font-size: 2.6rem; margin: 24px 0 8px; }
+.detail .text { color: #aab3c8; line-height: 1.5; }
+.back { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 12px; background: #1b2030; border: 1px solid #2a3248; font-weight: 700; }
+
+.lamp .img    { background: linear-gradient(135deg, #f59e0b, #f472b6); }
+.chair .img   { background: linear-gradient(135deg, #22d3ee, #6366f1); }
+.speaker .img { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+
+/* 2. same name on both pages = morph. The same selector matches the card on
+      index.html and the big version on lamp.html. One name per element per page. */
+.lamp .img     { view-transition-name: lamp-img; }
+.lamp .name    { view-transition-name: lamp-name; }
+.chair .img    { view-transition-name: chair-img; }
+.chair .name   { view-transition-name: chair-name; }
+.speaker .img  { view-transition-name: speaker-img; }
+.speaker .name { view-transition-name: speaker-name; }
+
+/* 3. the card image is 4:3 and the big one is 2:1: without this, the old picture
+      spills outside the frame while it morphs. Fill the box and clip it. */
+.img { view-transition-class: photo; }
+::view-transition-old(.photo),
+::view-transition-new(.photo) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* 4. tune the timing */
+::view-transition-group(*) {
+  animation-duration: .6s;
+  animation-timing-function: cubic-bezier(.2, .9, .2, 1);
+}
+
+/* 5. respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
