@@ -1,0 +1,81 @@
+/* page */
+body { margin: 0; font: 800 clamp(20px, 7.4vw, 110px)/1.05 Poppins, system-ui, sans-serif; color: #1b1530; background: #fff6dc; }
+section { min-height: 100vh; display: grid; place-content: center; gap: 24px; padding: 40px; }
+small { font: 500 18px/1 ui-monospace, monospace; opacity: .6; }
+h1 { margin: 0; font: inherit; }
+
+/* #4 typewriter: needs a monospace font, so 1ch = 1 letter */
+.type {
+  width: 17ch;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: .08em solid;
+  font-family: ui-monospace, monospace;
+  animation: type 2s steps(17),
+    blink .6s step-end infinite alternate;
+}
+@keyframes type {
+  from { width: 0; }
+}
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* #3 slide up, one letter at a time */
+.up {
+  overflow: clip;
+  display: flex;
+}
+.up span {
+  display: inline-block;
+  animation: rise .6s backwards;
+  animation-delay:
+    calc(sibling-index() * 80ms);
+}
+@keyframes rise {
+  from {
+    translate: 0 110%;
+  }
+}
+
+/* #2 gradient sweep */
+@property --x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -20%;
+}
+.shine {
+  color: transparent;
+  background: linear-gradient(100deg,
+    #1b1530 calc(var(--x) - 15%),
+    #ff3d9a var(--x),
+    #1b1530 calc(var(--x) + 15%));
+  background-clip: text;
+  animation: sweep 2.5s infinite;
+}
+@keyframes sweep {
+  to { --x: 120%; }
+}
+
+/* #1 scroll reveal */
+.dark { background: #1b1530; color: #fff; display: block; padding: 40vh 40px; }
+.reveal { max-width: 1100px; margin: auto; }
+.reveal p { margin: 0 0 .5em; }
+.reveal p:is(:nth-child(2), :nth-child(8), :nth-child(10)) { color: #ff3d9a; }
+.reveal p {
+  animation: light linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 40%;
+}
+@keyframes light {
+  from {
+    opacity: .12;
+    translate: 0 60px;
+  }
+}
+
+/* respect people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .type { border-right: 0; }
+}
